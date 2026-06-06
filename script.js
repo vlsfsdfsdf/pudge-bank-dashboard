@@ -99,15 +99,7 @@ const inputClosePin = document.querySelector(".form__input--pin");
 const deposit = document.querySelector(".movements__type--deposit");
 const withdrawal = document.querySelector(".movements__type--withdrawal");
 
-const backdrop = document.querySelector(".backdrop");
-
-const now = new Date();
-const year = now.getFullYear();
-const mounth = `${now.getMonth() + 1}`.padStart(2, 0);
-const date = `${now.getDate()}`.padStart(2, 0);
-const hours = `${now.getHours()}`.padStart(2, 0);
-const minutes = `${now.getMinutes()}`.padStart(2, 0);
-labelDate.textContent = `${date}/${mounth}/${year}  ${hours}:${minutes}`;
+const backdrop = document.querySelector(".backdrop");ё
 
 // переводы и все движенеи по счету
 function displayMovements(acc, sort = false) {
@@ -184,6 +176,7 @@ function updateUi (acc) {
 }
 
 // Регистрация в аккаунт и подтягивание данных на аккаунт
+
 let currentAccount;
 btnLogin.addEventListener("click", (e) => {
 e.preventDefault();
@@ -196,6 +189,13 @@ e.preventDefault();
   console.log('Pin ok');
 
   inputLoginPin.value = inputLoginUsername.value = "";
+  const now = new Date();
+  const year = now.getFullYear();
+  const mounth = `${now.getMonth() + 1}`.padStart(2, 0);
+  const date = `${now.getDate()}`.padStart(2, 0);
+  const hours = `${now.getHours()}`.padStart(2, 0);
+  const minutes = `${now.getMinutes()}`.padStart(2, 0);
+  labelDate.textContent = `${date}/${mounth}/${year}  ${hours}:${minutes}`;
   updateUi(currentAccount)
 
    if (containerApp.style.opacity = 100) {
@@ -220,6 +220,8 @@ btnTransfer.addEventListener("click",  function (e){
       
 currentAccount.movements.push(-amount)
   reciveAcc.movements.push(amount)
+
+  currentAccount.movementsDates.push(new Date().toISOString());
   updateUi(currentAccount)
   inputTransferTo.value = inputTransferAmount.value = "";
   }
@@ -239,11 +241,13 @@ btnClose.addEventListener("ckick", function(e) {
   inputCloseUsername.value = inputClosePin.value = "";
 });
 
+// внесение денег
 btnLoan.addEventListener("click", function(e) {
   e.preventDefault();
   const amount = Number(inputLoanAmount.value);
   if (amount > 0) {
     currentAccount.movements.push(amount);
+    currentAccount.movementsDates.push(new Date().toISOString());
     updateUi(currentAccount);
   }
   inputLoanAmount.value = "";
