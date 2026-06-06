@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="modal.js"></script>
+  <title>Pudgago Bunk & Hook Finance</title>
+</head>
+
+<body>
+  <div class="background-layer"></div> <!-- Pudg background image -->
+  <nav>
+    <img src="Logo-hook.png" alt="Logo" class="logo" />
+  </nav>
+
+  <main class="app">
+    <div class="balance">
+      <div>
+        <p class="balance__label">Current Balance</p>
+        <p class="balance__date">Form <span class="date">05/03/2037</span></p>
+      </div>
+      <p class="balance__value">0000 usd</p>
+    </div>
+
+    <div class="movements">
+      <div class="movements__row">
+        <div class="movements__type movements__type--deposit">
+          2 зачисление
+        </div>
+        <div class="movements__date">3 days ago</div>
+        <div class="movements__value">4 000 usd</div>
+      </div>
+      <div class="movements__row">
+        <div class="movements__type movements__type--withdrawal">
+          1 снятие
+        </div>
+        <div class="movements__date">24/01/2037</div>
+        <div class="movements__value">-378 usd</div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <p class="summary__label">Income</p>
+      <p class="summary__value summary__value--in">0000 usd</p>
+      <p class="summary__label">Expenses</p>
+      <p class="summary__value summary__value--out">0000 usd</p>
+      <p class="summary__label">Total</p>
+      <p class="summary__value summary__value--interest">0000 usd</p>
+      <button class="btn--sort">&downarrow; Filter</button>
+    </div>
+
+    <div class="operation operation--transfer">
+      <div class="container__image">
+        <h2>Hook out</h2>
+        <img src="money-rune.png" alt="runeImage" class="money-rune" />
+      </div>
+      <form class="form form--transfer">
+        <input type="text" class="form__input form__input--to" />
+        <input type="number" class="form__input form__input--amount" />
+        <button class="form__btn form__btn--transfer">&rarr;</button>
+        <label class="form__label">Transfer To</label>
+        <label class="form__label">Amount</label>
+      </form>
+    </div>
+
+    <div class="operation operation--loan">
+      <div class="container__image">
+        <h2>Hook in</h2>
+        <img class="rune-regen" src="/kwyfhz6hwfq61-removebg-preview(1)(1).png" alt="" />
+      </div>
+      <form class="form form--loan">
+        <input type="number" class="form__input form__input--loan-amount" />
+        <button class="form__btn form__btn--loan">&rarr;</button>
+        <label class="form__label form__label--loan">Amount</label>
+      </form>
+    </div>
+
+    <div class="operation operation--close">
+      <div class="container__image">
+        <h2>MOM</h2>
+        <img class="mom" src="/tapftkaclsf91.png" alt="" />
+      </div>
+      <form class="form form--close">
+        <input type="text" class="form__input form__input--user" />
+        <input type="password" maxlength="6" class="form__input form__input--pin" />
+        <button class="form__btn form__btn--close">&rarr;</button>
+        <label class="form__label">User name</label>
+        <label class="form__label">PIN</label>
+      </form>
+    </div>
+
+    <p class="logout-timer">
+      Session ends in <span class="timer">05:00</span>
+    </p>
+  </main>
+
+  <div class="backdrop">
+      <div class="modal">
+        <h2 class="modal-form-title">Welcome to Pugago Bank</h2>
+        <form class="login">
+          <p class="welcome">Login</p>
+          <input type="text" placeholder="Enter your login" class="login__input login__input--user" />
+          <p class="welcome">PIN code</p>
+          <input type="text" placeholder="Enter your PIN" maxlength="4" class="login__input login__input--pin" />
+          
+          <div class="btn-container">
+              <button class="login__btn">Get in</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
