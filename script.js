@@ -5,14 +5,14 @@ const account1 = {
   movements: [200, 450, -400, 3000, -650, -130, 70, 1300],
   pin: 1111,
     movementsDates: [
-    "2019-11-18T21:31:17.178Z",
-    "2019-12-23T07:42:02.383Z",
-    "2020-01-28T09:15:04.904Z",
-    "2020-04-01T10:17:24.185Z",
-    "2020-05-08T14:11:59.604Z",
-    "2020-05-27T17:01:17.194Z",
-    "2020-07-11T23:36:17.929Z",
-    "2020-07-12T10:51:36.790Z",
+    "2024-11-18T21:31:17.178Z",
+    "2024-12-23T07:42:02.383Z",
+    "2025-01-28T09:15:04.904Z",
+    "2025-04-01T10:17:24.185Z",
+    "2025-05-08T14:11:59.604Z",
+    "2026-06-03T17:01:17.194Z",
+    "2026-06-04T23:36:17.929Z",
+    "2026-06-05T10:51:36.790Z",
   ],
   currency: "UAH",
   locale: "uk-UA",
@@ -99,7 +99,30 @@ const inputClosePin = document.querySelector(".form__input--pin");
 const deposit = document.querySelector(".movements__type--deposit");
 const withdrawal = document.querySelector(".movements__type--withdrawal");
 
-const backdrop = document.querySelector(".backdrop");ё
+
+function formatMovementDate(date) {
+  const calcDaysPassed = function(date1, date2) {
+    return Math.round((date1 - date2) / (1000 * 60 * 60 * 24));
+  }
+    const daysPassed = calcDaysPassed(new Date(), date);
+    console.log(daysPassed);
+
+    if(daysPassed === 0) return "Today"
+    if(daysPassed === 1) return "Yesterday"
+    if(daysPassed <= 7) return `${daysPassed} days gone`
+
+
+    const year = date.getFullYear();
+    const mounth = `${date.getMonth() + 1}`.padStart(2, 0);
+    const day = `${date.getDate()}`.padStart(2, 0);
+    const hours = `${date.getHours()}`.padStart(2, 0);
+    const minutes = `${date.getMinutes()}`.padStart(2, 0);
+    return `${day}/${mounth}/${year}  ${hours}:${minutes}`
+}
+
+
+
+const backdrop = document.querySelector(".backdrop");
 
 // переводы и все движенеи по счету
 function displayMovements(acc, sort = false) {
@@ -111,12 +134,7 @@ function displayMovements(acc, sort = false) {
       const type = value > 0 ? "deposit" : "withdrawal";
       const inf = type === "deposit" ? "Deposit" : "Withdrawal";
       const date = new Date(acc.movementsDates[i])
-      const year = date.getFullYear();
-      const mounth = `${date.getMonth() + 1}`.padStart(2, 0);
-      const day = `${date.getDate()}`.padStart(2, 0);
-      const hours = `${date.getHours()}`.padStart(2, 0);
-      const minutes = `${date.getMinutes()}`.padStart(2, 0);
-      const dispalayDate = `${day}/${mounth}/${year}  ${hours}:${minutes}`;
+      const dispalayDate = formatMovementDate(date);
 
     const html = `
         <div class="movements__row">
